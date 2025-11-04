@@ -6,7 +6,7 @@ import (
 	"net"
 	"time"
 
-	pb "go-server/proto"
+	pb "grpc-go-server/proto"
 
 	"google.golang.org/grpc"
 )

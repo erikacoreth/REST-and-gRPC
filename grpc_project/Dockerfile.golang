@@ -10,8 +10,10 @@ RUN go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 # Set working directory
 WORKDIR /app
 
+COPY go-server/go.mod ./
 # Initialize go module
-RUN go mod init go-server
+RUN go mod download
+
 
 # Copy proto file and generate Go code
 COPY proto/user_service.proto ./proto/

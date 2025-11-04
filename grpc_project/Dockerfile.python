@@ -10,18 +10,22 @@ WORKDIR /app
 
 # Copy requirements and install dependencies
 COPY python-server/requirements.txt .
-COPY python-server/server.py .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy proto file and generate Python code
 COPY proto/user_service.proto ./proto/
 RUN mkdir -p generated
+
+RUN touch generated/__init__.py 
+
 RUN python -m grpc_tools.protoc \
     --proto_path=./proto \
     --python_out=./generated \
     --grpc_python_out=./generated \
     ./proto/user_service.proto
 
+
+COPY python-server/server.py .
 
 # Expose port
 EXPOSE 50053
