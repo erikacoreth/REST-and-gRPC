@@ -1,6 +1,10 @@
 # Week 2 GRPC Project
 ## Running servers
-docker compose up --build (only use --build if you want to rebuild the image)
+```
+docker compose up --build
+```
+
+(only use --build if you want to rebuild the image)
 
 # Running the Client files
 
@@ -16,11 +20,14 @@ protoc --go_out=generated --go_opt=paths=source_relative \
        ../../proto/user_service.proto
 ```
 
+```
 go mod tidy
+```
 
 ## Run the main.go client file
+```
 go run main.go
-
+```
 
 
 # Python Client Code
@@ -49,8 +56,12 @@ python client.py
 
 Run the following commands:
 
+```
 npm install
 npm run generate
+```
 
 # To run the client file
+```
 npm run start
+```
