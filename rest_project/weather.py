@@ -57,14 +57,13 @@ class WeatherForecast:
             
         TODO: Implement this method
         Steps:
-        1. Create URL: f"{self.base_url}/points/{self.lat},{self.lng}"
+        1. Create URL
         2. Make GET request with self.headers
         3. Parse JSON response
-        4. Set self.office = response['properties']['cwa']
-        5. Set self.grid_x = response['properties']['gridX'] 
-        6. Set self.grid_y = response['properties']['gridY']
-        7. Print: f"Office: {self.office}, Grid: ({self.grid_x}, {self.grid_y})"
-        8. Return True if successful, False if error
+        4. Set self.office
+        5. Set self.grid_x 
+        6. Set self.grid_y 
+        7. Return True if successful, False if error
         
         Hint: Use try/except for error handling
         """
@@ -81,12 +80,11 @@ class WeatherForecast:
         TODO: Implement this method
         Steps:
         1. Check if self.office, self.grid_x, self.grid_y are set
-        2. Create URL: f"{self.base_url}/gridpoints/{self.office}/{self.grid_x},{self.grid_y}/forecast"
+        2. Create URL
         3. Make GET request with self.headers
         4. Parse JSON response
         5. Return response (the full JSON response)
-        6. Print number of forecast periods found
-        7. Return empty dict {} if error
+        6. Return empty dict {} if error
         
         Hint: Use try/except for error handling
         """
