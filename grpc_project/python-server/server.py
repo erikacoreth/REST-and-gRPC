@@ -36,18 +36,22 @@ class UserServiceServicer(user_service_pb2_grpc.UserServiceServicer):
         user_id = request.user_id
         print(f"Python Server: GetUser called with user_id: {user_id}")
         
-        # TODO: Student Task - Implement this method
-        # Hint: Look up the user in mock_users dictionary
-        # Return appropriate response with user data, success flag, and message
-        
-        # Placeholder implementation - Students should replace this
         response = user_service_pb2.GetUserResponse()
-        print(response)
-        response.user.CopyFrom(user_service_pb2.User())  # Empty user
-        response.success = False
-        response.message = "Method not implemented yet."
-        
+        if user_id in mock_users:
+            user_data = mock_users[user_id]
+            response.user.id = user_data['id']
+            response.user.name = user_data['name']
+            response.user.email = user_data['email']
+            response.user.age = user_data['age']
+            response.user.created_at = user_data['created_at']
+            response.success = True 
+            response.message = f"User {user_data['name']} retrieved sucessfully."
+        else:
+            response.success = False 
+            response.message = f"User with ID {user_id} not found."
+
         return response
+
     
     def ListUsers(self, request, context):
         """List all users with pagination."""
@@ -55,17 +59,30 @@ class UserServiceServicer(user_service_pb2_grpc.UserServiceServicer):
         page_size = request.page_size if request.page_size > 0 else 10
         print(f"Python Server: ListUsers called with page: {page}, page_size: {page_size}")
         
-        # TODO: Student Task - Implement this method
-        # Hint: Convert mock_users dictionary to list and handle pagination
-        # Return appropriate response with users list, total count, success flag, and message
-        
-        # Placeholder implementation - Students should replace this
         response = user_service_pb2.ListUsersResponse()
-        response.total_count = 0
-        response.success = False
-        response.message = "Method not implemented yet."
-        
+
+
+        user_list = list(mock_users.values())
+        start_index = (page - 1) * page_size
+        end_index = start_index + page_size
+        paginated_users = user_list[start_index:end_index]
+
+
+        for user_data in paginated_users:
+            user = response.users.add()
+            user.id = user_data['id']
+            user.name = user_data['name']
+            user.email = user_data['email']
+            user.age = user_data['age']
+            user.created_at = user_data['created_at']
+
+        response.total_count = len(mock_users)
+        response.success = True
+        response.message = f"Returned {len(paginated_users)} users."
+
         return response
+
+
     
     def CreateUser(self, request, context):
         """Create a new user."""
@@ -74,17 +91,30 @@ class UserServiceServicer(user_service_pb2_grpc.UserServiceServicer):
         age = request.age
         print(f"Python Server: CreateUser called with name: {name}, email: {email}, age: {age}")
         
-        # TODO: Student Task - Implement this method
-        # Hint: Create a new user with the next available ID
-        # Add to mock_users dictionary and return the created user
-        
-        # Placeholder implementation - Students should replace this
         response = user_service_pb2.CreateUserResponse()
-        response.user.CopyFrom(user_service_pb2.User())  # Empty user
-        response.success = False
-        response.message = "Method not implemented yet."
-        
+
+        new_id = max(mock_users.keys()) + 1
+        new_user = {
+        'id': new_id,
+        'name': name,
+        'email': email,
+        'age': age,
+        'created_at': datetime.now().isoformat()
+        }
+        mock_users[new_id] = new_user
+
+        response.user.id = new_user['id']
+        response.user.name = new_user['name']
+        response.user.email = new_user['email']
+        response.user.age = new_user['age']
+        response.user.created_at = new_user['created_at']
+        response.success = True
+        response.message = f"User {name} created with new ID {new_id}."
+
         return response
+
+
+
 
 def serve():
     """Start the gRPC server."""

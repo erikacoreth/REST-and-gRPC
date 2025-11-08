@@ -10,7 +10,7 @@ import user_service_pb2_grpc
 
 def run():
     # Create a gRPC channel
-    with grpc.insecure_channel('localhost:50051') as channel:
+    with grpc.insecure_channel('localhost:50053') as channel:
         # Create a stub (client)
         stub = user_service_pb2_grpc.UserServiceStub(channel)
         
