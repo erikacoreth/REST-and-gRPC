@@ -67,8 +67,29 @@ class WeatherForecast:
         
         Hint: Use try/except for error handling
         """
-        # YOUR CODE HERE
-        pass
+        try:
+            url = f"https://api.weather.gov/points/{self.lat},{self.lng}"
+            response = requests.get(url, headers = self.headers, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+
+            properties = data.get("properties", {})
+            self.office = properties.get("gridId")
+            self.grid_x = properties.get("gridX")
+            self.grid_y = properties.get("gridY")
+
+            if not all([self.office, self.grid_x, self.grid_y]):
+                print("Missing grid data in response.")
+                return False
+
+            print(f"Office: {self.office}, Grid: ({self.grid_x}, {self.grid_y})")
+            return True
+
+        except Exception as e:
+            print(f"Error getting grid info: {e}")
+            return False
+
+
     
     def get_weather_forecast(self) -> Dict:
         """
@@ -88,8 +109,18 @@ class WeatherForecast:
         
         Hint: Use try/except for error handling
         """
-        # YOUR CODE HERE
-        pass
+        try:
+            if not all([self.office, self.grid_x, self.grid_y]):
+                print("Error: Grid information not set. Run get_grid_info() first.")
+                return {}
+
+            url = f"https://api.weather.gov/gridpoints/{self.office}/{self.grid_x},{self.grid_y}/forecast"
+            response = requests.get(url, headers=self.headers, timeout=10)
+            response.raise_for_status()
+            return response.json()
+        except Exception as e:
+            print(f"Error fetching weather forecast: {e}")
+            return {}
     
     def display_forecast(self, forecast_data: Dict) -> None:
         """Display the weather forecast in a simple format."""
@@ -163,17 +194,15 @@ def parse_arguments():
 
 
 def validate_coordinates(lat: float, lng: float) -> bool:
-    """
-    Validate latitude and longitude coordinates.
-    
-    TODO: Implement this function
-    - Check if lat is between -90 and 90
-    - Check if lng is between -180 and 180
-    - Print error message if invalid
-    - Return True if valid, False if invalid
-    """
-    # YOUR CODE HERE
-    pass
+
+    if not (-90 <= lat <= 90):
+        print("Error, out of range")
+        return False
+    if not (-180 <= lng <= 180):
+        print("Error, out of range")
+        return False
+    return True
+   
 
 
 def main():
